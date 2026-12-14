@@ -33,11 +33,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ImpactNumbers />
+      <VideoReviews featuredFirst />
       <MainCampaign />
       <WhyWaterMatters />
       <ROProcess />
       <SchoolProjects />
-      <VideoReviews />
       <ProjectMap />
       <HowToHelp />
       <DonationCTA />

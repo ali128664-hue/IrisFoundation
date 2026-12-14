@@ -7,8 +7,8 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 
 const videoIds = ['dRPdXjklE1I', 'IWjag7eir20', 'd5FTRW2ifVI', '5oxIu-mi-M4', 'cKoEXILTQg4'];
 
-export function VideoReviews() {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+export function VideoReviews({ featuredFirst = false }: { featuredFirst?: boolean }) {
+  const [activeVideo, setActiveVideo] = useState<string | null>(featuredFirst ? videoIds[0] : null);
 
   return (
     <section id="video-reviews" aria-labelledby="video-reviews-heading" className="scroll-mt-28 bg-[#F8F7FF] py-16 sm:py-20">
@@ -21,18 +21,20 @@ export function VideoReviews() {
           <p className="mt-3 text-sm text-gray-600 sm:text-base">Watch short video reviews of Iris Foundation’s work.</p>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${featuredFirst ? 'lg:grid-cols-4' : 'lg:grid-cols-3 xl:grid-cols-5'}`}>
           {videoIds.map((id, index) => {
             const title = `Video Review ${index + 1}`;
+            const isFeatured = featuredFirst && index === 0;
             return (
-              <li key={id} className="mx-auto w-full max-w-xs overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+              <li key={id} className={`mx-auto w-full max-w-xs overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm ${isFeatured ? 'sm:col-span-full' : ''}`}>
                 <div className="relative aspect-[9/16] bg-[#1A1A2E]">
                   {activeVideo === id ? (
                     <iframe
                       className="absolute inset-0 h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`}
+                      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${isFeatured ? '&mute=1' : ''}`}
                       title={title}
-                      allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen"
+                      loading={isFeatured ? 'lazy' : 'eager'}
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       allowFullScreen
                       referrerPolicy="strict-origin-when-cross-origin"
                     />

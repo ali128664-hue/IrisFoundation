@@ -1,5 +1,6 @@
 ﻿import { Metadata } from 'next';
 import { generateMetadata as gm } from '@/lib/metadata';
+import { VideoReviews } from '@/components/gallery/VideoReviews';
 import { PageHero } from '@/components/ui/PageHero';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -8,7 +9,7 @@ import { Camera, Image as ImageIcon, Sparkles } from 'lucide-react';
 export const metadata: Metadata = gm({
   title: 'Field Gallery & Installations',
   description:
-    'Visual documentation of school Reverse Osmosis plant commissioning, clean water fountains, student workshops, and community events.',
+    'Watch video reviews from Iris Foundation and explore visual documentation of school Reverse Osmosis plant commissioning, clean water fountains, student workshops, and community events.',
   path: '/gallery',
 });
 
@@ -34,6 +35,8 @@ export default function GalleryPage() {
         highlight="Gallery"
         description="A visual walkthrough of our Reverse Osmosis installations, technician testing, and school communities drinking clean water."
       />
+
+      <VideoReviews />
 
       <section className="py-24 bg-[#F8F7FF]">
         <div className="max-w-7xl mx-auto px-6">

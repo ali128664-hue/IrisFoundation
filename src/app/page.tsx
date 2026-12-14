@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import { VideoReviews } from "@/components/gallery/VideoReviews";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ImpactNumbers } from "@/components/home/ImpactNumbers";
 import { MainCampaign } from "@/components/home/MainCampaign";
@@ -37,14 +37,7 @@ export default function HomePage() {
       <WhyWaterMatters />
       <ROProcess />
       <SchoolProjects />
-      <div className="px-6 pb-12 text-center">
-        <Link
-          href="/gallery#video-reviews"
-          className="inline-flex rounded-full border border-[#7626A9] px-5 py-2.5 text-sm font-semibold text-[#7626A9] hover:bg-[#F8F7FF]"
-        >
-          Watch Video Reviews →
-        </Link>
-      </div>
+      <VideoReviews />
       <ProjectMap />
       <HowToHelp />
       <DonationCTA />
